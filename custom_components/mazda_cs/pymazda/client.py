@@ -85,7 +85,7 @@ _UNDOCUMENTED_FIELDS = (
 )
 
 _UNDOCUMENTED_ISSUE_URL = (
-    "https://github.com/fano0001/home-assistant-mazda/issues"
+    "https://github.com/crash0verride11/home-assistant-mazda/issues"
 )
 
 

@@ -1,27 +1,27 @@
 
 <p align="center">
-  <a href="https://github.com/fano0001/home-assistant-mazda/actions/workflows/tests.yaml?query=branch%3Amain">
-    <img src="https://img.shields.io/github/actions/workflow/status/fano0001/home-assistant-mazda/tests.yaml?branch=main&label=tests&logo=github&style=flat-square" alt="Tests">
+  <a href="https://github.com/crash0verride11/home-assistant-mazda/actions/workflows/tests.yaml?query=branch%3Amain">
+    <img src="https://img.shields.io/github/actions/workflow/status/crash0verride11/home-assistant-mazda/tests.yaml?branch=main&label=tests&logo=github&style=flat-square" alt="Tests">
   </a>
-  <a href="https://github.com/fano0001/home-assistant-mazda/actions/workflows/hassfest.yaml?query=branch%3Amain">
-    <img src="https://img.shields.io/github/actions/workflow/status/fano0001/home-assistant-mazda/hassfest.yaml?branch=main&label=hassfest&logo=home-assistant&logoColor=fff&style=flat-square" alt="hassfest">
+  <a href="https://github.com/crash0verride11/home-assistant-mazda/actions/workflows/hassfest.yaml?query=branch%3Amain">
+    <img src="https://img.shields.io/github/actions/workflow/status/crash0verride11/home-assistant-mazda/hassfest.yaml?branch=main&label=hassfest&logo=home-assistant&logoColor=fff&style=flat-square" alt="hassfest">
   </a>
-  <a href="https://github.com/fano0001/home-assistant-mazda/actions/workflows/validate.yaml?query=branch%3Amain">
-    <img src="https://img.shields.io/github/actions/workflow/status/fano0001/home-assistant-mazda/validate.yaml?branch=main&label=HACS%20validation&logo=github&style=flat-square" alt="HACS validation">
+  <a href="https://github.com/crash0verride11/home-assistant-mazda/actions/workflows/validate.yaml?query=branch%3Amain">
+    <img src="https://img.shields.io/github/actions/workflow/status/crash0verride11/home-assistant-mazda/validate.yaml?branch=main&label=HACS%20validation&logo=github&style=flat-square" alt="HACS validation">
   </a>
 </p>
 <p align="center">
   <a href="https://hacs.xyz/docs/faq/custom_repositories/">
     <img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square" alt="HACS Custom">
   </a>
-  <a href="https://github.com/fano0001/home-assistant-mazda/releases/latest">
-    <img src="https://img.shields.io/github/v/release/fano0001/home-assistant-mazda?style=flat-square" alt="Latest release">
+  <a href="https://github.com/crash0verride11/home-assistant-mazda/releases/latest">
+    <img src="https://img.shields.io/github/v/release/crash0verride11/home-assistant-mazda?style=flat-square" alt="Latest release">
   </a>
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffano0001%2Fhome-assistant-mazda%2Fmain%2Fhacs.json&query=%24.homeassistant&prefix=%E2%89%A5%20&label=Home%20Assistant&logo=home-assistant&logoColor=fff&color=41BDF5&style=flat-square" alt="Minimum Home Assistant version">
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcrash0verride11%2Fhome-assistant-mazda%2Fmain%2Fhacs.json&query=%24.homeassistant&prefix=%E2%89%A5%20&label=Home%20Assistant&logo=home-assistant&logoColor=fff&color=41BDF5&style=flat-square" alt="Minimum Home Assistant version">
   <a href="https://github.com/astral-sh/ruff">
     <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&style=flat-square" alt="Ruff">
   </a>
-  <img src="https://img.shields.io/github/license/fano0001/home-assistant-mazda?style=flat-square" alt="License">
+  <img src="https://img.shields.io/github/license/crash0verride11/home-assistant-mazda?style=flat-square" alt="License">
 </p>
 
 # Introduction
@@ -35,7 +35,7 @@ This is a fork of the Mazda Connected Services integration originally written by
 2. Download the integration.
 3. Restart Home Assistant
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=fano0001&repository=home-assistant-mazda&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=crash0verride11&repository=home-assistant-mazda&category=integration)
 
 ## Manual
 Copy the `mazda_cs` directory, from `custom_components` in this repository,
@@ -66,7 +66,7 @@ The new extension does the same job as the original Mazda OAuth Helper, but is g
       - Install [OAuth Assist for HA](https://addons.mozilla.org/en-US/firefox/addon/oauth-assist-for-ha/) from Firefox Add-Ons.
 2. In a new tab, click the extension's icon to open its popup
 3. Select `Manage providers...`
-4. Download and import the [mazda_ha-oauth-assist.json](https://github.com/fano0001/home-assistant-mazda/releases/latest/download/mazda_ha-oauth-assist.json) provider profile
+4. Download and import the [mazda_ha-oauth-assist.json](https://github.com/crash0verride11/home-assistant-mazda/releases/latest/download/mazda_ha-oauth-assist.json) provider profile
 5. Enable the Mazda provider profile
 6. Start the authentication process in Home Assistant and choose **Automated sign-in (browser extension)**
 
@@ -77,7 +77,7 @@ Instructions for the original Mazda OAuth Helper Chrome extension are [available
 
 > Requires Xcode and a free developer account. A Safari version of OAuth Assist for HA is planned; once published, it will replace this integration-specific extension, so these steps may change.
 
-- Download the [latest safari-extension.zip](https://github.com/fano0001/home-assistant-mazda/releases/latest/download/safari-extension.zip) from releases (or use `./browser-extensions/safari-extension/` from source)
+- Download the [latest safari-extension.zip](https://github.com/crash0verride11/home-assistant-mazda/releases/latest/download/safari-extension.zip) from releases (or use `./browser-extensions/safari-extension/` from source)
 - Extract the zip file
 - Open the Xcode project
 - Go to project settings and set your free developer account as the 'Team' for both Targets (`com.mazda.oauth-helper` and `com.mazda.oauth-helper.extension`). Also ensure 'Signing Certificate' is set to 'Development'
@@ -149,7 +149,7 @@ Optional entities are turned on or off via **Devices & Services → Mazda Connec
 
 ### Example Automations YAML
 
-Example yaml for sending Home Assistant notifications can be found in the example folder [HERE](https://github.com/fano0001/home-assistant-mazda/blob/main/examples/mazda_cs_push_events.md).
+Example yaml for sending Home Assistant notifications can be found in the example folder [HERE](https://github.com/crash0verride11/home-assistant-mazda/blob/main/examples/mazda_cs_push_events.md).
 
 ## Known limitations
 
@@ -161,12 +161,12 @@ If two accounts are used (primary + secondary driver):
 - The **secondary driver does not** receive push notification events for actions triggered by the primary driver.
 
 # mazda_cs_remote_service_result Event Deprecation
-The previous mazda_cs_remote_service_result events are removed and have been superseded by the above mazda_cs_push events. Please [migrate automations](https://github.com/fano0001/home-assistant-mazda/blob/main/examples/mazda_cs_push_events.md).
+The previous mazda_cs_remote_service_result events are removed and have been superseded by the above mazda_cs_push events. Please [migrate automations](https://github.com/crash0verride11/home-assistant-mazda/blob/main/examples/mazda_cs_push_events.md).
 
 # FAQ
 
 ## Which features does my vehicle support?
-Features depend on the model, year, region, and Connected Services plan. See the [feature table](https://github.com/fano0001/home-assistant-mazda/blob/main/examples/mazda_connected_services_features.md).
+Features depend on the model, year, region, and Connected Services plan. See the [feature table](https://github.com/crash0verride11/home-assistant-mazda/blob/main/examples/mazda_connected_services_features.md).
 
 ## How often does the integration check for updates
 
@@ -206,4 +206,4 @@ Each MyMazda account can only be signed into one device at a time. To use the in
 Mazda sends this time from the vehicle's clock, without a time zone, and the integration reads it in Home Assistant's time zone. If the vehicle's clock is incorrect, for example not changed for daylight saving time, the sensor is off by the same amount. Update the clock in the vehicle and the next drive's reading will be correct. A vehicle in another time zone than Home Assistant is affected the same way. Other "last updated" sensors don't use the vehicle's clock.
 
 # Translations
-The integration is available in English and German. Translation pull requests are welcome: copy [`translations/en.json`](https://github.com/fano0001/home-assistant-mazda/blob/main/custom_components/mazda_cs/translations/en.json) to `translations/<language>.json` (using Home Assistant's language code, `fr` for example), translate the values, and leave the keys and placeholders such as `{authorize_url}` unchanged. Anything left untranslated falls back to English.
+The integration is available in English and German. Translation pull requests are welcome: copy [`translations/en.json`](https://github.com/crash0verride11/home-assistant-mazda/blob/main/custom_components/mazda_cs/translations/en.json) to `translations/<language>.json` (using Home Assistant's language code, `fr` for example), translate the values, and leave the keys and placeholders such as `{authorize_url}` unchanged. Anything left untranslated falls back to English.

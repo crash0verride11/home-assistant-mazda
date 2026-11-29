@@ -2,14 +2,14 @@
   "domain": "mazda_cs",
   "name": "Mazda Connected Services",
   "categories": ["vehicles_transport.cars_evs"],
-  "codeowners": ["@fano0001"],
+  "codeowners": ["@crash0verride11"],
   "config_flow": true,
   "connectivity": ["cloud"],
   "dependencies": ["http"],
-  "documentation": "https://github.com/fano0001/home-assistant-mazda/",
+  "documentation": "https://github.com/crash0verride11/home-assistant-mazda/",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/fano0001/home-assistant-mazda/issues",
+  "issue_tracker": "https://github.com/crash0verride11/home-assistant-mazda/issues",
   "requirements": ["protobuf>=6.30.2"],
   "version": "2.4.1"
 }
