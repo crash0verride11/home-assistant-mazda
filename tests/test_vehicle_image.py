@@ -1,8 +1,8 @@
-"""Tests for the vehicle home-screen image (``junction/getHomeBgImages/v4``).
+"""Tests for the vehicle home-screen image entities.
 
-The endpoint lives on the legacy Kintaro host, not the MC host the rest of the
-client talks to, so these cover both the legacy ``Connection`` config and the
-client-layer parsing of the image list, plus the image/select entity pair.
+Covers the image/select entity pair, the select's option labels, and the
+image coordinator's refresh interval. The library side (legacy Kintaro
+connection, getHomeBgImages parsing) is tested in pymatsuda.
 """
 
 from unittest.mock import AsyncMock, MagicMock
@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import httpx_client
 import pytest
 from pytest_homeassistant_custom_component.common import mock_restore_cache
+from pymatsuda import Client
 
 from custom_components.mazda_cs import (
     IMAGE_MAX_RETRIES,
@@ -23,16 +24,6 @@ from custom_components.mazda_cs import (
 from custom_components.mazda_cs.const import CONF_ENABLE_VEHICLE_IMAGES
 from custom_components.mazda_cs.image import async_setup_entry as image_setup_entry
 from custom_components.mazda_cs.image import MazdaVehicleImage
-from custom_components.mazda_cs.pymazda.client import Client
-from custom_components.mazda_cs.pymazda.connection import (
-    LEGACY_REGION_CONFIG,
-    REGION_CONFIG,
-    SHA256_CERT_SIG,
-    SIGNATURE_MD5,
-    Connection,
-)
-from custom_components.mazda_cs.pymazda.controller import Controller
-from custom_components.mazda_cs.pymazda.exceptions import MazdaSessionExpiredException
 from custom_components.mazda_cs.select import (
     MazdaVehicleImageSelect,
     async_setup_entry as select_setup_entry,
@@ -63,97 +54,6 @@ def _make_client() -> Client:
     )
     client.controller = AsyncMock()
     return client
-
-
-@pytest.mark.parametrize("region", sorted(REGION_CONFIG))
-def test_legacy_connection_uses_kintaro_config(region) -> None:
-    """A legacy connection swaps host, app code and cert sig; headers stay regional."""
-    mc = Connection("test-sub", region, AsyncMock(), websession=AsyncMock())
-    legacy = Connection(
-        "test-sub", region, AsyncMock(), websession=AsyncMock(), legacy=True
-    )
-
-    assert legacy.base_url == LEGACY_REGION_CONFIG[region]["base_url"]
-    assert legacy.app_code == LEGACY_REGION_CONFIG[region]["app_code"]
-    assert legacy.cert_sig == SIGNATURE_MD5
-    assert mc.cert_sig == SHA256_CERT_SIG
-    assert legacy.region_header == mc.region_header
-    assert legacy.locale == mc.locale
-    assert legacy.base_api_device_id == mc.base_api_device_id
-    assert legacy.device_session_id is None
-
-
-def test_controller_legacy_connection_shares_session_and_never_attaches() -> None:
-    """The Kintaro connection reuses the HTTP session and has no re-attach hook."""
-    attach = AsyncMock()
-    controller = Controller("test-sub", "MNAO", AsyncMock(), attach, AsyncMock())
-
-    assert controller.legacy_connection._session is controller.connection._session
-    assert controller.legacy_connection.session_refresh_provider is None
-    assert controller.connection.session_refresh_provider is attach
-
-
-async def test_legacy_connection_does_not_retry_600100() -> None:
-    """Without a session_refresh_provider a 600100 is raised, not retried."""
-    legacy = Connection(
-        "test-sub", "MNAO", AsyncMock(), websession=AsyncMock(), legacy=True
-    )
-    send = AsyncMock(side_effect=MazdaSessionExpiredException("conflict"))
-    legacy._Connection__send_api_request = send
-
-    with pytest.raises(MazdaSessionExpiredException):
-        await legacy.api_request("POST", "junction/x", needs_keys=False)
-    assert send.await_count == 1
-
-
-@pytest.mark.parametrize(
-    ("model_code4", "sent"),
-    [("AB12", "AB12"), (None, "0000"), ("", "0000"), ("ABC", "0000")],
-)
-async def test_get_home_bg_images_model_code_fallback(model_code4, sent) -> None:
-    """Missing or malformed modelCode4 falls back to "0000", like the app."""
-    client = _make_client()
-    client.controller.get_home_bg_images.return_value = {"images": []}
-
-    await client.get_home_bg_images(model_code4)
-
-    client.controller.get_home_bg_images.assert_awaited_once_with(sent)
-
-
-async def test_get_home_bg_images_drops_entries_without_url() -> None:
-    """Entries with no URL are skipped; name may be None."""
-    client = _make_client()
-    client.controller.get_home_bg_images.return_value = {
-        "images": [
-            {"url": "https://a", "name": "front"},
-            {"url": None, "name": "broken"},
-            {"name": "missing"},
-            {"url": "https://b"},
-        ]
-    }
-
-    assert await client.get_home_bg_images("AB12") == [
-        {"name": "front", "url": "https://a"},
-        {"name": None, "url": "https://b"},
-    ]
-
-
-async def test_get_home_bg_images_null_list() -> None:
-    """``{"images": null}`` yields an empty list."""
-    client = _make_client()
-    client.controller.get_home_bg_images.return_value = {"images": None}
-
-    assert await client.get_home_bg_images("AB12") == []
-
-
-def test_home_bg_image_selection_round_trip() -> None:
-    """The selected option label is stored per vehicle."""
-    client = _make_client()
-
-    assert client.get_home_bg_image(1) is None
-    client.set_home_bg_image(1, "front")
-    assert client.get_home_bg_image(1) == "front"
-    assert client.get_home_bg_image(2) is None
 
 
 def test_bg_image_options_dedupes_and_fills_missing_names() -> None:

@@ -36,6 +36,16 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
 )
+from pymatsuda import (
+    Client as MazdaAPI,
+    MazdaConnectionException,
+    MazdaPushClient,
+    MazdaRateLimitException,
+    MazdaTermsNotAcceptedException,
+    conductor_device_id_from_user_sub,
+    mask_email,
+    tail,
+)
 
 from .api import MazdaAuth
 from .const import (
@@ -46,15 +56,7 @@ from .const import (
     DOMAIN,
 )
 from .fcm_listener import MazdaFcmListener
-from .pymazda.push._conductor import conductor_device_id_from_user_sub
 from .oauth import MazdaOAuth2Implementation
-from .pymazda.client import Client as MazdaAPI
-from .pymazda.connection import mask_email, tail
-from .pymazda.exceptions import (
-    MazdaConnectionException,
-    MazdaRateLimitException,
-    MazdaTermsNotAcceptedException,
-)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -413,7 +415,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MazdaConfigEntry) -> boo
             _LOGGER.warning("Mazda API rate limited (429); will retry next cycle")
             raise UpdateFailed(str(ex)) from ex
         except MazdaConnectionException as ex:
-            # connection.py translates aiohttp errors and per-request timeouts.
+            # pymatsuda translates aiohttp errors and per-request timeouts.
             _LOGGER.warning("Mazda API unreachable (will retry): %s", ex)
             raise UpdateFailed(str(ex)) from ex
         except ConfigEntryAuthFailed:
@@ -728,28 +730,12 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     send a GCM unregister instead.  Both are best-effort.  Skipped if the
     entry has no FCM credentials (push never enabled or never set up).
     """
-    from .pymazda.push._register import (  # noqa: PLC0415
-        fis_delete_installation,
-        gcm_unregister,
-    )
-
-    creds = entry.data.get(CONF_FCM_CREDENTIALS) or {}
-    fid = creds.get("fid")
-    refresh_token = creds.get("refresh_token")
-    android_id = creds.get("android_id")
-    security_token = creds.get("security_token")
-    token = creds.get("token")
-    if fid and refresh_token:
-        async with aiohttp.ClientSession() as session:
-            await fis_delete_installation(session, fid=fid, refresh_token=refresh_token)
-    elif android_id and security_token and token:
-        async with aiohttp.ClientSession() as session:
-            await gcm_unregister(
-                session,
-                android_id=android_id,
-                security_token=security_token,
-                fcm_token=token,
-            )
+    # No websession: the client opens its own short-lived one, closed by stop().
+    push = MazdaPushClient(credentials=entry.data.get(CONF_FCM_CREDENTIALS))
+    try:
+        await push.unregister()
+    finally:
+        await push.stop()
 
 
 class MazdaEntity(CoordinatorEntity):

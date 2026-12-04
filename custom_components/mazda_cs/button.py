@@ -11,9 +11,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from pymatsuda import MazdaException
 
 from . import MazdaAPI as MazdaAPIClient, MazdaConfigEntry, MazdaEntity
-from .pymazda.exceptions import MazdaException
 
 
 async def handle_button_press(

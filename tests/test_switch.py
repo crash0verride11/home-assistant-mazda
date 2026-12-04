@@ -11,7 +11,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.mazda_cs.const import DOMAIN
-from custom_components.mazda_cs.pymazda.exceptions import MazdaException
+from pymatsuda import MazdaException
 from custom_components.mazda_cs.switch import MazdaChargingSwitch
 
 _COMMANDS = [("async_turn_on", "start_charging"), ("async_turn_off", "stop_charging")]

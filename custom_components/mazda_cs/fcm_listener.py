@@ -9,18 +9,10 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from pymatsuda import MazdaPushClient, tail
 
 from .const import CONF_FCM_CREDENTIALS
 from .locales import resolve_locale
-from .pymazda.connection import tail
-
-try:
-    from .pymazda.push import MazdaPushClient
-
-    _PUSH_AVAILABLE = True
-except ImportError:
-    MazdaPushClient = None  # type: ignore[assignment,misc]
-    _PUSH_AVAILABLE = False
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -116,13 +108,6 @@ class MazdaFcmListener:
 
     async def async_start(self) -> str | None:
         """Register with FCM and start the MCS listener.  Returns token or None."""
-        if not _PUSH_AVAILABLE:
-            _LOGGER.warning(
-                "pymazda.push is unavailable (missing protobuf?); "
-                "FCM push notifications disabled, falling back to polling."
-            )
-            return None
-
         stored = self._entry.data.get(CONF_FCM_CREDENTIALS)
         if stored:
             _LOGGER.debug(

@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .pymazda.connection import REGION_CONFIG
+from pymatsuda.connection import REGION_CONFIG
 
 # MME markets, from assets/appdata/getCountryAndLocale.json (MyMazda 9.5.0).
 MME_COUNTRIES = frozenset(

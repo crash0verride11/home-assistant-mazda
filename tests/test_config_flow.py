@@ -18,14 +18,10 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from yarl import URL
 
 from custom_components.mazda_cs import async_setup_entry
-from custom_components.mazda_cs.const import (
-    DOMAIN,
-    MOBILE_REDIRECT_URI,
-    OAUTH2_AUTH,
-    OAUTH2_HOSTS,
-)
+from custom_components.mazda_cs.const import DOMAIN
 from custom_components.mazda_cs.oauth import MazdaOAuth2Implementation
-from custom_components.mazda_cs.pymazda.exceptions import (
+from pymatsuda.oauth import MOBILE_REDIRECT_URI, OAUTH2_AUTH, OAUTH2_HOSTS
+from pymatsuda import (
     MazdaConnectionException,
     MazdaTermsNotAcceptedException,
 )

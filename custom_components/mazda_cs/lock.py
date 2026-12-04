@@ -8,9 +8,9 @@ from homeassistant.components.lock import LockEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from pymatsuda import MazdaException
 
 from . import MazdaConfigEntry, MazdaEntity
-from .pymazda.exceptions import MazdaException
 
 
 async def async_setup_entry(

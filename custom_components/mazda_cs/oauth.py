@@ -15,51 +15,22 @@ from homeassistant.helpers.config_entry_oauth2_flow import (
     LocalOAuth2ImplementationWithPkce,
 )
 
+from pymatsuda.const import USER_AGENT_DALVIK
+from pymatsuda.oauth import (
+    MOBILE_REDIRECT_URI,
+    MSAL_CLIENT_PARAMS,
+    OAUTH2_AUTH,
+    PHONE_NUMBER_LENGTHS,
+    build_oauth2_url,
+)
+
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
-from .const import (
-    DOMAIN,
-    MOBILE_REDIRECT_URI,
-    OAUTH2_AUTH,
-    OAUTH2_HOSTS,
-    OAUTH2_POLICY,
-    PHONE_NUMBER_LENGTHS,
-)
+from .const import DOMAIN
 from .locales import resolve_locale
-from .pymazda.const import (
-    ANDROID_SDK,
-    APP_PACKAGE_ID,
-    APP_VERSION,
-    DEVICE_ABI,
-    DEVICE_MODEL,
-    MSAL_CLIENT_SKU,
-    MSAL_CLIENT_VER,
-    USER_AGENT_DALVIK,
-)
 
 _LOGGER = logging.getLogger(__name__)
-
-# MSAL sends these as headers on token requests (OAuth2Strategy.performTokenRequest
-# in the APK). When authorizing it sends x-client-* as query parameters and x-app-*
-# as headers; a browser link cannot set headers, so we send all of them as
-# parameters. x-app-name is the package name (CommandParametersAdapter).
-MSAL_CLIENT_PARAMS = {
-    "x-app-name": APP_PACKAGE_ID,
-    "x-app-ver": APP_VERSION,
-    "x-client-SKU": MSAL_CLIENT_SKU,
-    "x-client-Ver": MSAL_CLIENT_VER,
-    "x-client-OS": ANDROID_SDK,
-    "x-client-DM": DEVICE_MODEL,
-    "x-client-CPU": DEVICE_ABI,
-}
-
-
-def _build_oauth2_url(region: str, endpoint: str) -> str:
-    """Build Azure AD B2C OAuth2 URL for a given region and endpoint."""
-    host = OAUTH2_HOSTS[region]
-    tenant_id = OAUTH2_AUTH[region]["tenant_id"]
-    return f"https://{host}/{tenant_id}/{OAUTH2_POLICY}/oauth2/v2.0/{endpoint}"
 
 
 class MazdaOAuth2Implementation(LocalOAuth2ImplementationWithPkce):
@@ -73,8 +44,8 @@ class MazdaOAuth2Implementation(LocalOAuth2ImplementationWithPkce):
             domain=DOMAIN,
             client_id=OAUTH2_AUTH[region]["client_id"],
             client_secret="",  # PKCE flow, no client secret needed
-            authorize_url=_build_oauth2_url(region, "authorize"),
-            token_url=_build_oauth2_url(region, "token"),
+            authorize_url=build_oauth2_url(region, "authorize"),
+            token_url=build_oauth2_url(region, "token"),
         )
 
     @property

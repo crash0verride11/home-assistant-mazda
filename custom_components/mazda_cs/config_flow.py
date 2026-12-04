@@ -16,6 +16,12 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_REGION
 from homeassistant.core import callback
 from homeassistant.helpers import aiohttp_client, config_entry_oauth2_flow, selector
+from pymatsuda import (
+    REGIONS,
+    Client as MazdaAPI,
+    MazdaTermsNotAcceptedException,
+    mask_email,
+)
 from yarl import URL
 
 from .const import (
@@ -23,12 +29,8 @@ from .const import (
     CONF_ENABLE_PUSH,
     CONF_ENABLE_VEHICLE_IMAGES,
     DOMAIN,
-    MAZDA_REGIONS,
 )
 from .oauth import MazdaOAuth2Implementation
-from .pymazda.client import Client as MazdaAPI
-from .pymazda.connection import mask_email
-from .pymazda.exceptions import MazdaTermsNotAcceptedException
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -119,7 +121,7 @@ class MazdaOAuth2FlowHandler(
             step_id="user",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_REGION): vol.In(MAZDA_REGIONS),
+                    vol.Required(CONF_REGION): vol.In(REGIONS),
                 }
             ),
         )
@@ -233,7 +235,7 @@ class MazdaOAuth2FlowHandler(
                 {
                     vol.Required(
                         CONF_REGION, default=reauth_entry.data[CONF_REGION]
-                    ): vol.In(MAZDA_REGIONS),
+                    ): vol.In(REGIONS),
                 }
             ),
         )
@@ -311,8 +313,8 @@ class MazdaOAuth2FlowHandler(
 
         # One client for both lookups: each client fetches its own enc/sign keys
         # (checkVersion) on its first request. It uses HA's shared session, the
-        # same as async_setup_entry, so there is no session to leak. Never call
-        # client.close() here: Connection.close() would close the shared session.
+        # same as async_setup_entry, so there is no session to leak and no
+        # client.close() is needed.
         #
         # getUserInfo only needs auth + enc keys, not a session ID, so this does
         # not attach(). attach() here may trigger "multiple devices detected",

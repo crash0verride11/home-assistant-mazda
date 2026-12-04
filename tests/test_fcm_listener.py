@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from custom_components.mazda_cs.fcm_listener import MazdaFcmListener
-from custom_components.mazda_cs.pymazda.client import Client
+from pymatsuda import Client
 
 VIN = "JM1TESTVIN0001234"
 VEHICLE_ID = 7

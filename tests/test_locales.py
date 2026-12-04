@@ -20,7 +20,7 @@ from custom_components.mazda_cs.locales import (
     UI_LOCALE_ALIASES,
     resolve_locale,
 )
-from custom_components.mazda_cs.pymazda.connection import REGION_CONFIG
+from pymatsuda.connection import REGION_CONFIG
 
 # (region, hass.config.language, hass.config.country, ui_locales, country, locale)
 RESOLUTIONS = [

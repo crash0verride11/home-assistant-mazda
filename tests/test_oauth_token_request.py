@@ -19,7 +19,7 @@ from custom_components.mazda_cs.oauth import (
     MSAL_CLIENT_PARAMS,
     MazdaOAuth2Implementation,
 )
-from custom_components.mazda_cs.pymazda.const import USER_AGENT_DALVIK
+from pymatsuda.const import USER_AGENT_DALVIK
 
 TOKEN = {"access_token": "a2", "refresh_token": "r2", "expires_in": 7200}
 EDGE_BLOCK = {

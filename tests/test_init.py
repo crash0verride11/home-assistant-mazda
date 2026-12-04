@@ -419,7 +419,8 @@ async def test_setup_loads_every_platform(hass: HomeAssistant) -> None:
     assert entry.state is ConfigEntryState.LOADED
 
 
-_REGISTER = "custom_components.mazda_cs.pymazda.push._register"
+# MazdaPushClient.unregister() calls these through pymatsuda.push.
+_REGISTER = "pymatsuda.push"
 _GCM_CREDS = {"android_id": "123", "security_token": "456", "token": "gcm-token"}
 
 
