@@ -19,11 +19,19 @@ jobs:
       # dependency tree into Dependabot for test-only packages.
       - name: Lint
         run: uvx ruff@0.15.17 check custom_components/mazda_cs tests
+      # pymatsuda is private and not on PyPI yet, so clone it with a read-only
+      # token (secret PYMATSUDA_TOKEN). git clone, not a uv git URL: uv's git
+      # cache is SHA-1 and can't fetch pymatsuda's SHA-256 history.
+      - name: Clone pymatsuda
+        run: gh repo clone crash0verride11/pymatsuda "$RUNNER_TEMP/pymatsuda" -- --depth 1
+        env:
+          GH_TOKEN: ${{ secrets.PYMATSUDA_TOKEN }}
       - name: Pytest
         run: >-
           uv run --no-project --python 3.14
           --with pytest-homeassistant-custom-component==0.13.344
           --with "protobuf>=6.30.2"
+          --with "$RUNNER_TEMP/pymatsuda"
           pytest tests/
 
   # The minimum in hacs.json: HA 2025.12.0 (PHACC 0.13.298). Change both together.
@@ -32,6 +40,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      # Same as in tests above.
+      - name: Clone pymatsuda
+        run: gh repo clone crash0verride11/pymatsuda "$RUNNER_TEMP/pymatsuda" -- --depth 1
+        env:
+          GH_TOKEN: ${{ secrets.PYMATSUDA_TOKEN }}
       # --exclude-newer keeps dependencies at what that release ran with. Newer
       # ones no longer work with it (pycares 5 breaks its aiodns 3.5.0).
       - name: Pytest
@@ -39,4 +52,5 @@ jobs:
           uv run --no-project --python 3.13 --exclude-newer 2025-12-08
           --with pytest-homeassistant-custom-component==0.13.298
           --with "protobuf>=6.30.2"
+          --with "$RUNNER_TEMP/pymatsuda"
           pytest tests/
